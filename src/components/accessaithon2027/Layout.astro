@@ -1,0 +1,43 @@
+---
+import { archivePath, assetsPath, home } from './paths.js';
+import Navbar from './Navbar.astro';
+const footerGroups = [
+  { title: 'Event', items: [['Home', home], ['Schedule', home + '/schedule'], ['Call for Projects', home + '/call-for-projects'], ['Registration', home + '/registration']] },
+  { title: 'Past Event', items: [['AccessAIthon 2026', archivePath]] },
+  { title: 'Organiser', items: [['Organisation', home + '/organisation'], ['Contact', home + '/contact']] },
+];
+const { page = 'Home' } = Astro.props;
+import './edition.css';
+---
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><link rel="icon" href={assetsPath + "Accessibility.svg"} /><title>{page === 'Home' ? 'AccessAIthon 2027' : page + ' | AccessAIthon 2027'}</title></head><body>
+  <div class="edition-2027 min-h-screen flex flex-col font-sans text-slate-900 selection:bg-violet-600 selection:text-white">
+    <a href="#main" class="sr-only focus:not-sr-only">Skip to main content</a>
+    <Navbar current={page} />
+    <main id="main" tabindex="-1" class="flex-grow">
+      {page !== 'Home' && <h1 class="page-title">{page}</h1>}
+      <slot />
+    </main>
+    <footer class="edition-footer">
+      <div class="footer-content">
+        <div>
+          <p class="footer-name">AccessAIthon 2027</p>
+          <p>Accessibility and AI Hackathon</p>
+          <p>Edinburgh · 8 February – 8 March 2027</p>
+        </div>
+        <nav class="footer-grid" aria-label="Footer navigation">
+          {footerGroups.map(({ title, items }) => (
+            <div>
+              <h2>{title}</h2>
+              <ul class:list={{ "event-links": title === "Event" }}>{items.map(([name, href]) => (
+                <li><a href={href} aria-current={page === name ? 'page' : undefined}>{name}</a></li>
+              ))}</ul>
+            </div>
+          ))}
+        </nav>
+      </div>
+      <p class="footer-credit">© 2027 AccessAIthon Edinburgh. · <a href={home + '/accessibility'}>Accessibility Statement</a></p>
+    </footer>
+  </div>
+  <script>import './interactions.js';</script>
+</body></html>

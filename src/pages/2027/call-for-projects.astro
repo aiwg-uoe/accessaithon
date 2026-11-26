@@ -1,0 +1,112 @@
+---
+import Layout from '../../components/accessaithon2027/Layout.astro';
+import { home } from '../../components/accessaithon2027/paths.js';
+import { notices } from '../../components/accessaithon2027/milestones';
+
+const headings = [
+  ['about', 'Why We Hack'],
+  ['eligibility', 'Who Can Participate?'],
+  ['tracks', 'Project Challenges'],
+  ['submission-guide', 'Submission'],
+  ['submission', 'Selection Process'],
+  ['prizes', 'Prizes'],
+  ['ethics', 'Ethics'],
+  ['resources', 'Available Resources'],
+  ['important-dates', 'Important Dates'],
+];
+const dateFormat = new Intl.DateTimeFormat('en-GB', {
+  dateStyle: 'long', timeStyle: 'short', timeZone: 'Europe/London',
+});
+---
+<Layout page="Call for Projects">
+  <div class="call-layout">
+    <nav class="call-toc" aria-label="On This Page">
+      <p>On This Page</p>
+      <ol>{headings.map(([id, title]) => <li><a href={'#' + id}>{title}</a></li>)}</ol>
+    </nav>
+    <article class="call-copy">
+      <h2 id="about">Why We Hack</h2>
+      <p>Build an AI prototype that addresses a barrier someone encounters in everyday life. Start with the people who experience that barrier: what are they trying to do, where does it become difficult, and what would make a difference to them?</p>
+      <p>AccessAIthon brings students together to apply AI, human–computer interaction and software engineering skills to accessibility.</p>
+
+      <h2 id="eligibility">Who Can Participate?</h2>
+      <p>Undergraduate, MSc and PhD students enrolled at the University of Edinburgh can take part. Visit <a href={home + '/registration'}>Registration</a> for team formation and registration details.</p>
+
+      <h2 id="tracks">Project Challenges</h2>
+      <p>Choose a specific group of users and a task they want to accomplish. You can develop one of the ideas below or propose another accessibility challenge.</p>
+      <ul>
+        <li><strong>Vision.</strong> Help someone who is blind or has low vision navigate unfamiliar public signage.</li>
+        <li><strong>Hearing.</strong> Make a spoken hospital or transport announcement available to someone who is deaf or hard of hearing.</li>
+        <li><strong>Communication and speech.</strong> Help a person using a speech-generating device contribute to a fast-moving conversation.</li>
+        <li><strong>Mobility and physical access.</strong> Help a wheelchair user identify a route around steps, narrow doorways or an inaccessible entrance.</li>
+        <li><strong>Cognition and learning.</strong> Help someone with dyslexia work through dense instructions or a complex form.</li>
+      </ul>
+
+      <h2 id="submission-guide">Submission</h2>
+      <p>Use the team submission form to provide both of the following:</p>
+      <ol>
+        <li>A link to your prototype.</li>
+        <li>A project document using the provided template, or a link to a video presentation or live demo.</li>
+      </ol>
+
+      <h2 id="submission">Selection Process</h2>
+      <p>Experts from Skyscanner, Google, UserVision and the School of Informatics review the submissions and select the winners. Shortlisted teams give a brief presentation at the closing event.</p>
+
+      <h2 id="prizes">Prizes</h2>
+      <ul>
+        <li><strong>First prize:</strong> £500 for one team.</li>
+        <li><strong>Second prize:</strong> £300 each for two teams.</li>
+        <li><strong>Third prize:</strong> £200 each for two teams.</li>
+      </ul>
+      <p>All team members receive a certificate.</p>
+
+      <h2 id="ethics">Ethics</h2>
+      <p>Involve adults from your target group, or suitable proxies, at least during idea generation. Volunteer availability is limited, so your team may need to recruit a participant or proxy.</p>
+      <p>Follow the approved ethics application for all studies. Before a study begins, give each participant the Participant Information Sheet and obtain their consent using the consent form.</p>
+
+      <h2 id="resources">Available Resources</h2>
+      <h3>Accessibility and Inclusion</h3>
+      <ul>
+        <li><a href="https://go.teachaccess.org/whylearna11y">Why Learn Accessibility?</a></li>
+        <li><a href="https://www.youtube.com/watch?v=ohU8WBOsNq0">Introduction to Disability Inclusion</a></li>
+        <li><a href="https://www.youtube.com/watch?v=l3TA0OjsFDs">Accessibility Principles</a></li>
+        <li><a href="https://www.youtube.com/watch?v=y-BmqbzqbB8">Making Sure Your AI Is Inclusive</a></li>
+      </ul>
+      <h3>AI Tools</h3>
+      <p>For language model integration, explore the <a href="https://elm.edina.ac.uk/discovery?targetUrl=%252Felm%252Felm">ELM API</a> or <a href="https://gemini.google/students/">Gemini for students</a>. Teams may also use other AI tools.</p>
+
+      <h2 id="important-dates">Important Dates</h2>
+      <p>The hackathon runs from <time datetime="2027-02-08">8 February</time> to <time datetime="2027-03-08">8 March 2027</time> in Edinburgh.</p>
+      <dl>{notices.map(({label, at}) => <div><dt>{label}</dt><dd>{at ? <time datetime={at}>{dateFormat.format(new Date(at))} (UK time)</time> : 'To be announced'}</dd></div>)}</dl>
+    </article>
+  </div>
+</Layout>
+
+<style>
+  .call-layout {
+    display:grid;
+    width:min(90%, 80rem);
+    margin-inline:auto;
+    grid-template-columns:clamp(12rem, 19vw, 16rem) minmax(0, 1fr);
+    gap:clamp(2rem, 5vw, 5rem);
+    padding-block:clamp(2rem, 4vw, 4rem);
+  }
+  .call-toc {font-size:1.125rem;align-self:start;position:sticky;top:1.5rem;max-height:calc(100vh - 3rem);overflow:auto;border-inline-start:3px solid #bfa1d0;padding-inline:1rem}
+  .call-toc p {font-size:1.3rem;font-weight:700;margin-bottom:.6rem}
+  .call-toc a {display:inline-block;padding:.25rem 0}
+  .call-layout a {color:#542675;text-decoration:underline;text-underline-offset:.2em}
+  .call-copy {font-size:clamp(1.125rem,1rem + .35vw,1.25rem);line-height:1.7}
+  .call-copy h2 {font-size:clamp(1.75rem,2.75vw,2.35rem);font-weight:700;line-height:1.2;margin:2rem 0 .7rem;scroll-margin-block:1.5rem}
+  .call-copy h2:first-child {margin-top:0}
+  .call-copy h3 {font-weight:700;margin:1rem 0 .35rem}
+  .call-copy p + p, .call-copy ul, .call-copy ol, .call-copy dl {margin-block:.65rem}
+  .call-copy ul,.call-copy ol {padding-inline-start:1.5em}
+  .call-copy ul {list-style:disc}
+  .call-copy ol {list-style:decimal}
+  .call-copy li + li {margin-top:.3rem}
+  .call-copy dl div {display:flex;flex-wrap:wrap;justify-content:space-between;gap:.2rem 1rem;padding:.45rem 0;border-bottom:1px solid #cfc2d7}
+  @media(max-width:50rem) {
+    .call-layout {grid-template-columns:minmax(0,1fr)}
+    .call-toc {position:static;max-height:none}
+  }
+</style>
