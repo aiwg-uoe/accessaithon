@@ -1,0 +1,89 @@
+---
+import { Activity, Brain, Ear, Eye, Lightbulb, MessageSquare, Puzzle } from '@lucide/astro';
+
+---
+<section id="tracks" class="py-24 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-violet-100 text-violet-600 mb-6">
+          <Puzzle class="w-6 h-6" />
+        </div>
+        <h2 class="text-3xl md:text-4xl font-bold mb-8 text-slate-900">Potential Challenges</h2>
+        <p class="text-xl text-slate-600 leading-relaxed">Each team is expected to build a prototype application as a solution for an identified challenge of a group of users with disabilities.</p>
+      </div>
+
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {[
+          {
+            icon: Eye,
+            title: "Visual",
+            color: "text-violet-800",
+            bg: "bg-violet-50",
+            def: "People who are blind or have low vision using digital devices or public services.",
+            ex: "Users struggle to navigate digital interfaces or public signage because visual information is inaccessible or poorly organised."
+          },
+          {
+            icon: Ear,
+            title: "Hearing",
+            color: "text-sky-800",
+            bg: "bg-sky-50",
+            def: "People who are deaf or hard of hearing navigating communication-heavy environments.",
+            ex: "Users may miss spoken instructions or announcements in hospitals, schools, or public transport."
+          },
+          {
+            icon: MessageSquare,
+            title: "Communication & Speech",
+            color: "text-emerald-800",
+            bg: "bg-emerald-50",
+            def: "People who use speech-generating devices for everyday communication.",
+            ex: "Users who rely on speech-generating devices communicate slowly, making real-time conversation difficult and frustrating."
+          },
+          {
+            icon: Activity,
+            title: "Mobility & Physical",
+            color: "text-rose-800",
+            bg: "bg-rose-50",
+            def: "Wheelchair users navigating public spaces.",
+            ex: "Users face difficulties navigating public spaces due to stairs, narrow pathways, or inaccessible entrances."
+          },
+          {
+            icon: Brain,
+            title: "Cognitive & Learning",
+            color: "text-amber-900",
+            bg: "bg-amber-50",
+            def: "Adults with dyslexia using reading or learning apps.",
+            ex: "Users have difficulty reading dense text or complex instructions in apps, websites, or official documents."
+          },
+          {
+            icon: Lightbulb,
+            title: "Open Challenge",
+            color: "text-gray-800",
+            bg: "bg-gray-50",
+            def: "The challenges are not limited to the ones provided.",
+            ex: "Feel free to pick up any relevant problem for a specific target group."
+          }
+        ].map((track, idx) => (
+          <article class="group relative bg-white rounded-2xl border border-slate-200 overflow-hidden h-full flex flex-col">
+            <div class="p-8 flex-grow">
+              <div class={`w-14 h-14 rounded-xl flex items-center justify-center mb-6 ${track.bg} ${track.color}`}>
+                <track.icon class="w-7 h-7" />
+              </div>
+              <h3 class="text-xl font-bold mb-3 text-slate-900">{track.title}</h3>
+              <p class="text-slate-600 text-sm leading-relaxed">{track.def}</p>
+            </div>
+
+            
+            {track.ex && (
+              <div class={`p-8 border-t border-slate-100 ${track.bg} min-h-[11rem] flex flex-col justify`}> 
+                <strong class={`block text-xs font-bold tracking-wider mb-2 ${track.color}`}>
+                  {track.title === "Open Challenge" ? "Scope" : "Example Problem"}
+                </strong>
+                <p class="text-slate-700 text-sm font-medium">{track.ex}</p>
+              </div>
+            )}
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>

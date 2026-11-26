@@ -1,0 +1,36 @@
+---
+import { Send } from '@lucide/astro';
+import Countdown from './Countdown.astro';
+---
+<section class="py-24 bg-slate-50 border-t border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-violet-100 text-violet-600 mb-6">
+          <Send class="w-6 h-6" />
+        </div>
+        <h2 class="text-3xl md:text-4xl font-bold mb-8 text-slate-900">Submission</h2>
+      </div>
+
+      <div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm card">
+        <p class="text-xl text-slate-600 mb-6 leading-relaxed">
+          Each group will fill in a submission form which includes:
+        </p>
+        <ul class="space-y-4 mb-8">
+          {[
+            "A link to your prototype",
+            "A document based on a provided template OR",
+            "A link to a video presentation or live demo",
+          ].map((item, i) => (
+            <li class="flex items-start gap-3 text-slate-700 text-lg">
+              <div class="mt-2 w-2 h-2 rounded-full bg-violet-600 flex-shrink-0"></div>
+              <span>{item.includes("short video") ? <>A link to a short video presentation or live demo (3-5 minutes).</> : item}</span>
+            </li>
+          ))}
+        </ul>
+
+        
+        
+        
+      </div>
+    </div>
+  </section>

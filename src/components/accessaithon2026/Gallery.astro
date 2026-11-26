@@ -1,0 +1,47 @@
+---
+import { ArrowRight, BookOpen, Film, Play } from '@lucide/astro';
+import { experienceData } from './data.js';
+---
+<section id="lived experiences" class="py-24 bg-white border-t border-slate-100">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+          
+          <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-violet-100 text-violet-600 mb-6">
+            <Film class="w-6 h-6" />
+          </div>
+          <h2 class="text-3xl md:text-4xl font-bold mb-8 text-slate-900">Lived Experiences</h2>
+          <p class="text-xl text-slate-600 leading-relaxed">
+            Click on a card to open a pop-up with a video or article about the daily barriers faced by individuals with disabilities.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {experienceData.map((item) => (
+            <div
+              data-story={item.id}
+              role="button" tabindex="0" aria-haspopup="dialog"
+              class="group relative bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer hover:-translate-y-1 h-full flex flex-col"
+            >
+              <div class={`h-40 ${item.bg} flex items-center justify-center relative overflow-hidden`}>
+                <div class="absolute inset-0 bg-white/50 backdrop-blur-sm"></div>
+                <div class={`relative z-10 w-16 h-16 rounded-full bg-white flex items-center justify-center shadow-md ${item.color} group-hover:scale-110 transition-transform duration-300`}>
+                  {item.type === 'video' ? <Play class="w-6 h-6 ml-1" /> : <BookOpen class="w-6 h-6" />}
+                </div>
+                
+              </div>
+
+              <div class="p-6 flex-grow flex flex-col">
+                <h3 class="text-xl font-bold text-slate-900 mb-2 line-clamp-1 group-hover:text-violet-600 group-hover:underline underline-offset-4 transition-colors">{item.title}</h3>
+                <p class="text-slate-600 text-sm line-clamp-3 leading-relaxed mb-4 flex-grow">
+                  {item.content.replace(/\*\*/g, '')}
+                </p>
+                <div class="flex items-center text-violet-600 font-semibold text-sm mt-auto">
+                  {item.type === 'video' ? 'Watch Video' : 'Read Story'}
+                  <ArrowRight class="w-4 h-4 ml-2 transition-transform group-hover:translate-x-1" />
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>

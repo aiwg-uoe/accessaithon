@@ -1,0 +1,52 @@
+---
+import { Mail, MessageSquare } from '@lucide/astro';
+
+---
+<section id="contact" class="py-24 bg-slate-50 border-t border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      
+      <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-violet-100 text-violet-600 mb-6">
+        <MessageSquare class="w-6 h-6" />
+      </div>
+      <h2 class="text-3xl md:text-4xl font-bold mb-8 text-slate-900">Get in Touch</h2>
+      <p class="text-xl text-slate-600 leading-relaxed mb-6">
+        Have questions about the hackathon, sponsorship opportunities, or accessibility accommodations?<br class="hidden md:block" />
+      </p>
+
+      
+
+      <div class="grid md:grid-cols-2 gap-8 max-w-3xl mx-auto">
+        
+        <div class="bg-white p-8 rounded-2xl border border-slate-100 flex flex-col items-center transition-colors group">
+          
+          <h3 class="text-xl font-bold text-slate-900 mb-1">Aurora Constantin</h3>
+          <p class="text-slate-500 text-sm font-semibold uppercase tracking-wide mb-6">Organiser</p>
+          
+          <a 
+            href="mailto:aurora.constantin@ed.ac.uk" 
+            class="inline-flex items-center gap-2 text-violet-600 font-bold hover:underline underline-offset-2 hover:text-violet-800 transition-colors bg-violet-50 px-5 py-2 rounded-full border border-violet-100 shadow-sm hover:shadow-md text-base"
+          >
+            <Mail class="w-4 h-4" aria-hidden="true" focusable="false"/>
+            <span class="sr-only">Email: </span>
+            aurora.constantin@ed.ac.uk
+          </a>
+        </div>
+
+        
+        <div class="bg-white p-8 rounded-2xl border border-slate-100 flex flex-col items-center transition-colors group">
+          
+          <h3 class="text-xl font-bold text-slate-900 mb-1">Cristina Alexandru</h3>
+          <p class="text-slate-500 text-sm font-semibold uppercase tracking-wide mb-6">Organiser</p>
+          
+          <a 
+            href="mailto:cristina.alexandru@ed.ac.uk" 
+            class="inline-flex items-center gap-2 text-violet-600 font-bold hover:text-violet-800 transition-colors hover:underline underline-offset-2 bg-violet-50 px-5 py-2 rounded-full border border-violet-100 shadow-sm hover:shadow-md text-base"
+          >
+            <Mail class="w-4 h-4" aria-hidden="true" focusable="false"/>
+            <span class="sr-only">Email: </span>
+            cristina.alexandru@ed.ac.uk
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>

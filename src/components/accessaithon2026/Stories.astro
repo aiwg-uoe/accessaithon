@@ -1,0 +1,74 @@
+---
+import { BookOpen, Play, X } from '@lucide/astro';
+import { experienceData } from './data.js';
+---
+{experienceData.map(item => (
+<dialog id={`story-${item.id}`} aria-label={item.title} class="m-auto w-full max-w-3xl overflow-visible bg-transparent backdrop:bg-black/50 backdrop:backdrop-blur-sm">
+<div class="relative w-full max-w-3xl z-10">
+
+          <button
+            data-close
+            aria-label="Close pop-up"
+            class="
+              absolute -top-4 -right-4
+              z-20
+              w-10 h-10
+              bg-white rounded-full
+              flex items-center justify-center
+              shadow-lg
+              text-slate-800 hover:text-red-500
+              focus-visible:outline-none
+              focus-visible:ring-2 focus-visible:ring-violet-600
+              focus-visible:ring-offset-2
+            "
+          >
+            <X class="w-5 h-5" />
+          </button>
+
+
+          <div
+            
+            
+            aria-label={item.title}
+            class="modal-content bg-white w-full max-w-3xl rounded-2xl shadow-2xl overflow-hidden relative flex flex-col max-h-[90vh] animate-fade-in-up"
+            
+          >
+            <div class="overflow-y-auto">
+              {item.type === 'video' ? (
+                <div class="aspect-video bg-black w-full relative">
+                  {item.youtubeId ? (
+                    <iframe
+                      class="w-full h-full"
+                      data-src={`https://www.youtube.com/embed/${item.youtubeId}?autoplay=1`}
+                      title={item.title}
+                      frameborder="0"
+                      allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture;"
+                      allowfullscreen
+                    ></iframe>
+                  ) : (
+                    <div class="flex items-center justify-center flex-col h-full text-white">
+                      <div class="rounded-full bg-white/20 p-4 backdrop-blur-sm">
+                        <Play class="w-12 h-12 text-white fill-white" />
+                      </div>
+                      <p class="font-bold mt-4">Video Player Placeholder</p>
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <div class="w-full h-64 bg-slate-100 relative overflow-hidden">
+                  <div class="w-full h-full flex items-center justify-center bg-violet-100 text-violet-400">
+                    <BookOpen class="w-20 h-20" />
+                  </div>
+                </div>
+              )}
+
+              <div class="p-8">
+                
+                <h3 class="text-3xl font-bold text-slate-900 mb-6">{item.title}</h3>
+                <div class="text-brand-text/80">{item.content.split('\n\n').map(paragraph => <p class="mb-4 leading-relaxed">{paragraph.split(/\*\*(.*?)\*\*/g).map((part,index) => index % 2 ? <strong class="font-bold">{part}</strong> : part)}</p>)}</div>
+              </div>
+            </div>
+          </div>
+</div>
+</dialog>
+))}

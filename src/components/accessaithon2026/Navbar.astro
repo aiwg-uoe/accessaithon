@@ -1,0 +1,70 @@
+---
+const navItems = ['About', 'Schedule', 'Submission', 'Lived Experiences', 'Event Moments', 'Contributors', 'Contact'];
+---
+<nav class="fixed w-full z-70 bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-sm">
+      <div class="max-w-full mx-auto px-4 sm:px-6 lg:px-8">
+
+        
+        <div class="flex items-center justify-between h-16 md:h-20">
+
+          
+          <a
+            href="#hero"
+            class="flex items-center gap-2 cursor-pointer"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 1024 1024"
+              class="text-violet-600 w-8 h-8"
+              fill="currentColor"
+            >
+              <path d="M85.333333 512c0 235.093333 191.573333 426.666667 426.666667 426.666667s426.666667-191.573333 426.666667-426.666667S747.093333 85.333333 512 85.333333 85.333333 276.906667 85.333333 512z m492.373334-218.026667c0 35.413333-29.013333 64.853333-64.853334 64.853334-37.546667 0-66.56-29.44-66.56-64.853334 0-35.84 29.013333-66.56 66.56-66.56 35.84 0 64.853333 30.72 64.853334 66.56z m-18.773334 165.12c4.266667 53.333333 14.08 106.24 30.293334 157.013334 12.373333 38.826667 28.16 77.226667 47.36 113.493333 8.533333 15.786667 2.56 34.986667-13.226667 43.52-4.693333 2.133333-9.813333 3.413333-14.933333 3.413333-11.52 0-22.613333-5.973333-28.16-17.066666a734.976 734.976 0 0 1-68.266667-184.746667c-4.693333 20.48-9.813333 40.533333-16.213333 60.586667-13.226667 42.666667-30.72 84.48-52.053334 124.16-5.546667 11.093333-16.64 17.066667-28.16 17.066666-5.12 0-10.24-0.853333-14.933333-3.413333a31.914667 31.914667 0 0 1-13.226667-43.52 693.248 693.248 0 0 0 77.653334-270.506667 712.96 712.96 0 0 1-128-19.2c-17.066667-3.84-27.733333-21.333333-23.893334-38.4 4.266667-17.066667 21.76-27.733333 38.826667-23.466666 104.106667 24.746667 216.32 24.746667 320 0 17.066667-4.266667 34.56 6.4 38.826667 23.466666 3.84 17.066667-6.4 34.56-23.893334 38.4-41.813333 10.24-84.48 16.64-128 19.2z" />
+            </svg>
+            <span class="[font-size:clamp(1rem,4vw,1.5rem)] font-extrabold tracking-tight text-slate-900 truncate max-w-[60vw]">
+              Access<span class="text-violet-600">AIthon</span>
+            </span>
+          </a>
+
+          
+          <div class="flex items-center gap-4">
+            
+            <div class="hidden md:flex items-center gap-8">
+              {navItems.map((item) => (
+                <a
+                  href={`#${item.toLowerCase()}`}
+                  class="text-slate-900 hover:text-violet-600 font-semibold hover:underline underline-offset-4"
+                >
+                  {item}
+                </a>
+              ))}
+            </div>
+
+            
+            <button
+              class="md:hidden text-3xl px-2"
+              id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"
+            >
+              ☰
+            </button>
+          </div>
+        </div>
+
+        
+
+        
+        
+          <div hidden id="mobile-menu" class="md:hidden mt-2 pb-3 space-y-1 max-h-[calc(100vh-4rem)] overflow-y-auto">
+            {navItems.map((item) => (
+              <a
+                href={`#${item.toLowerCase()}`}
+                class="block px-3 py-2 text-slate-900 hover:bg-slate-100 rounded-md font-medium hover:underline underline-offset-4"
+                
+              >
+                {item}
+              </a>
+            ))}
+          </div>
+
+
+      </div>
+    </nav>

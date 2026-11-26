@@ -1,0 +1,38 @@
+---
+import { ClipboardCheck, Users, Video } from '@lucide/astro';
+
+---
+<section class="py-24 bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-violet-100 text-violet-600 mb-6">
+          <ClipboardCheck class="w-6 h-6" />
+        </div>
+        <h2 class="text-3xl md:text-4xl font-bold mb-8 text-slate-900">Requirements</h2>
+      </div>
+
+      <div class="space-y-8">
+        
+
+        <div class="bg-slate-50 p-8 rounded-2xl border border-slate-100 shadow-sm card">
+          <h3 class="text-xl font-bold mb-3 text-slate-900 flex items-center gap-2">
+            <Users class="w-5 h-5 text-violet-600" /> Problem Selection & Involvement
+          </h3>
+          <div class="text-slate-600 leading-relaxed space-y-4">
+            <p>Each team should select a problem affecting a specific group of people with disabilities (the target group) and develop a prototype as a potential solution.</p>
+            <p>Students must involve individuals from the target group—or suitable proxies—at least during the idea generation stage. All participants must be adults, and all studies must comply with the approved Ethics form application.</p>
+            <p>Prior to the study, the team is responsible for ensuring that participants are fully informed by providing the Participant Information Sheet (PIS) and obtaining their consent through the consent form.</p>
+          </div>
+        </div>
+
+        <div class="bg-slate-50 p-8 rounded-2xl border border-slate-100 shadow-sm card">
+          <h3 class="text-xl font-bold mb-3 text-slate-900 flex items-center gap-2">
+            <Video class="w-5 h-5 text-violet-600" /> Volunteers & Proxies
+          </h3>
+          <p class="text-slate-600 leading-relaxed">
+            We have a limited number of people with disabilities who volunteered to offer their help during the development phase. We will post videos with these people presenting their problem. However, being a limited number of people, we cannot guarantee that each team will have a participant to their studies allocated—that means you might need to recruit a person with disability or a proxy person for the target group.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>

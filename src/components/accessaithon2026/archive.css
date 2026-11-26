@@ -1,0 +1,65 @@
+@import url('https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Inter:wght@400;600;800&display=swap');
+@import "tailwindcss";
+
+body {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+    body { font-family: 'Atkinson Hyperlegible', 'Inter', sans-serif; transition: background-color 0.3s; }
+    
+html.largeText { font-size: 125%; }
+.highContrast {
+      /* 强制黑底黄字 - 覆盖范围极广 */
+      body, nav, section, header, footer, div, article, .card, span, input, select, textarea, main, aside, button, li, .logo-container, a {
+        background-color: #000000 !important;
+        color: #FFFF00 !important;
+        border-color: #FFFF00 !important;
+        box-shadow: none !important;
+        background-image: none !important;
+      }
+      
+      /* 强制所有文本为黄色 */
+      h1, h2, h3, h4, h5, h6, p, a, span, i, label, input, textarea, select, strong {
+        color: #FFFF00 !important;
+        text-shadow: none !important;
+      }
+
+      /* Specific rule for SVG to inherit color but NOT force fill */
+      svg {
+        color: #FFFF00 !important;
+      }
+
+      .text-gradient {
+        background: none !important;
+        -webkit-text-fill-color: #FFFF00 !important;
+      }
+
+      /* 按钮特殊处理：保持黑底黄字黄边框 */
+      .btn-primary, .btn-outline, button {
+        background-color: #000000 !important;
+        color: #FFFF00 !important;
+        border: 2px solid #FFFF00 !important;
+        font-weight: 700 !important;
+      }
+      
+      /* 确保按钮内部图标也是黄色 */
+      .btn-primary *, .btn-outline *, button * {
+        color: #FFFF00 !important;
+      }
+
+      .decorative-bg, .dot-pattern { display: none !important; }
+      
+      /* 修复 Modal 背景 */
+      .modal-overlay { background-color: rgba(0,0,0,0.95) !important; }
+      .modal-content { border: 2px solid #FFFF00 !important; }
+      
+      .deadline-box { border: 2px dashed #FFFF00 !important; background: transparent !important; }
+}
+
+button[data-mode="largeText"][aria-pressed="true"] { background: #7c3aed; color: white; }

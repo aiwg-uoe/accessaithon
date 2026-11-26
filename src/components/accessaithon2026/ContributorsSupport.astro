@@ -1,0 +1,121 @@
+---
+import { assetsPath } from './paths.js';
+import { Building2, Handshake, Heart, Users } from '@lucide/astro';
+
+---
+<section id="contributors" class="py-24 bg-slate-50 border-t border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-violet-100 text-violet-600 mb-6">
+          <Handshake class="w-6 h-6" />
+        </div>
+        <h2 class="text-3xl md:text-4xl font-bold mb-8 text-slate-900">Contributors & Support</h2>
+        <p class="text-xl text-slate-600 leading-relaxed">This hackathon is made possible by the dedicated efforts of our organizers and the generous support of our partners.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-12 mb-16">
+        
+        <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 card">
+          <div class="flex items-center gap-3 mb-6">
+            <div class="w-10 h-10 rounded-full bg-violet-100 flex items-center justify-center text-violet-600">
+              <Users class="w-5 h-5" />
+            </div>
+            <h3 class="text-2xl font-bold text-slate-900">Organized By</h3>
+          </div>
+          <p class="text-lg font-semibold text-violet-700">Accessibility and Inclusivity Working Group</p>
+          <p class="text-slate-500 mt-2">School of Informatics, University of Edinburgh</p>
+
+          
+          <div class="mt-8 logo-container bg-white rounded flex gap-4 flex-wrap">
+            <img
+              src={assetsPath + "AIWG.svg"}
+              alt="Accessibility and Inclusivity Working Group"
+              class="h-16 w-auto object-contain"
+            />
+            <img
+              src={assetsPath + "Informatics Logo - Horizontal - Colour.png"}
+              alt="University of Edinburgh"
+              class="h-16 w-auto object-contain"
+            />
+          </div>
+        </div>
+
+        
+        <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 card">
+          <div class="flex items-center gap-3 mb-6">
+            
+            <div class="w-10 h-10 rounded-full bg-violet-100 flex items-center justify-center text-violet-600">
+              <Heart class="w-5 h-5" />
+            </div>
+            
+            <h3 class="text-2xl font-bold text-slate-900">Contributors</h3>
+          </div>
+          <ul class="space-y-3">
+            {[
+              "Heather Hepburn (Head of Accessibility, Skyscanner)",
+              "Christopher Patnoe (Accessibility Lead, Google)",
+              "Helen Hastie (Head of School of Informatics, UoE)",
+              "Kate Sonka (TeachAccess)",
+              "Rolando Mendez (TeachAccess)"
+            ].map((person, idx) => (
+              <li class="flex items-start gap-2 text-slate-700">
+                
+                <span class="w-1.5 h-1.5 rounded-full bg-violet-400 mt-2 flex-shrink-0"></span>
+                <span>{person}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      
+      <div class="text-center">
+        <div class="flex items-center justify-center gap-2 mb-8">
+          <Building2 class="w-5 h-5 text-slate-400" />
+          <h3 class="text-xl font-bold text-slate-500 tracking-widest">Supported By</h3>
+        </div>
+
+        
+
+        <div class="flex flex-wrap justify-center items-center gap-8 md:gap-16 ">
+          <img
+            src={assetsPath + "google-brand-color.svg"}
+            alt="Google logo"
+            class="h-12 w-auto object-contain block"
+          />
+
+          <img
+            src={assetsPath + "Skyscanner_idr5YUOyR6_1.svg"}
+            alt="Skyscanner logo"
+            class="h-12 w-auto object-contain block"
+          />
+
+          <img
+            src={assetsPath + "teach_access_logo.svg"}
+            alt="TeachAccess logo"
+            class="h-12 w-auto object-contain block"
+          />
+
+          <img
+            src={assetsPath + "uservision.png"}
+            alt="UserVision logo"
+            class="h-12 w-auto object-contain block"
+          />  
+
+          <img
+            src={assetsPath + "2Y70XVhwh7x8YGjzwlaJQwg3bag.png"}
+            alt="CompSoc logo"
+            class="h-12 w-auto object-contain block"
+          />
+
+          <img
+            src={assetsPath + "CSE.png"}
+            alt="CSEG logo"
+            class="h-12 w-auto object-contain block"
+          />
+
+        </div>
+
+      </div>
+    </div>
+  </section>
