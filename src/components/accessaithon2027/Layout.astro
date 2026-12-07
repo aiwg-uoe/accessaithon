@@ -2,7 +2,7 @@
 import { archivePath, assetsPath, home } from './paths.js';
 import Navbar from './Navbar.astro';
 const footerGroups = [
-  { title: 'Event', items: [['Home', home], ['Schedule', home + '/schedule'], ['Call for Projects', home + '/call-for-projects'], ['Registration', home + '/registration']] },
+  { title: 'Event', items: [['Schedule', home + '/schedule'], ['Call for Projects', home + '/call-for-projects']] },
   { title: 'Past Event', items: [['AccessAIthon 2026', archivePath]] },
   { title: 'Organiser', items: [['Organisation', home + '/organisation'], ['Contact', home + '/contact']] },
 ];
@@ -23,13 +23,13 @@ import './edition.css';
         <div>
           <p class="footer-name">AccessAIthon 2027</p>
           <p>Accessibility and AI Hackathon</p>
-          <p>Edinburgh · 8 February – 8 March 2027</p>
+          <p>Edinburgh · 8 February – 15 March 2027</p>
         </div>
         <nav class="footer-grid" aria-label="Footer navigation">
           {footerGroups.map(({ title, items }) => (
             <div>
               <h2>{title}</h2>
-              <ul class:list={{ "event-links": title === "Event" }}>{items.map(([name, href]) => (
+              <ul>{items.map(([name, href]) => (
                 <li><a href={href} aria-current={page === name ? 'page' : undefined}>{name}</a></li>
               ))}</ul>
             </div>

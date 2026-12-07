@@ -1,0 +1,52 @@
+---
+import { ArrowRight } from '@lucide/astro';
+import { assetsPath, home } from './paths.js';
+
+const supporters = [
+  ['Google', 'google-brand-color.svg'],
+  ['User Vision', 'uservision.png'],
+  ['Teach Access', 'teach_access_logo.svg'],
+  ['Computer Science Education Group', 'CSE.png'],
+  ['CompSoc', '2Y70XVhwh7x8YGjzwlaJQwg3bag.png'],
+];
+---
+<section class="partner-overview" aria-labelledby="home-partners">
+  <header>
+    <h2 id="home-partners">Organisations &amp; Partners</h2>
+    <a class="section-link" href={home + '/organisation'}>
+      Meet the Organising Team <ArrowRight size={17} aria-hidden="true" />
+    </a>
+  </header>
+  <div class="credits">
+    <div>
+      <h3>Organised By</h3>
+      <div class="marks">
+        <img src={assetsPath + 'Informatics Logo - Horizontal - Colour.png'} width="156" height="36" alt="School of Informatics, University of Edinburgh" />
+        <img src={assetsPath + 'AIWG.svg'} width="102" height="36" alt="Accessibility and Inclusivity Working Group" />
+      </div>
+    </div>
+    <div>
+      <h3>Principal Sponsor</h3>
+      <div class="marks"><img src={assetsPath + 'Skyscanner_idr5YUOyR6_1.svg'} width="178" height="32" alt="Skyscanner" /></div>
+    </div>
+    <div>
+      <h3>Supported By</h3>
+      <ul aria-label="Supporting organisations">
+        {supporters.map(([name, file]) => <li><img src={assetsPath + file} alt={name} /></li>)}
+      </ul>
+    </div>
+  </div>
+</section>
+<style>
+  .partner-overview {container:partners / inline-size;padding:clamp(1.4rem,3vw,2.25rem) var(--board-right-edge) clamp(1.5rem,3vw,2.5rem) var(--title-left-edge)}
+  header {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.35rem 1.25rem;border-bottom:1px solid #d8cddd;padding-bottom:.65rem}
+  h2 {font-size:clamp(1.35rem,2.2vw,1.85rem);font-weight:700;line-height:1.2}
+  .credits {display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:1rem 1.5rem;padding-top:1rem}
+  h3 {color:#62546d;font-size:.95rem;font-weight:700;margin-bottom:.45rem}
+  .marks, ul {display:flex;align-items:center;flex-wrap:wrap}
+  .marks {min-height:2.25rem;gap:.75rem clamp(1rem,2vw,1.75rem)}
+  img {max-width:100%;object-fit:contain}
+  ul {min-height:2.25rem;gap:.85rem clamp(1.25rem,2vw,2rem)}
+  li img {display:block;width:auto;height:1.75rem;max-width:7rem}
+  @container partners (min-width:68rem) {.credits {flex-direction:row}}
+</style>

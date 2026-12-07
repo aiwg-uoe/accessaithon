@@ -1,11 +1,12 @@
 ---
+import DeadlineNotice from '../../components/accessaithon2027/DeadlineNotice.astro';
+import ChallengeCards from '../../components/accessaithon2027/ChallengeCards.astro';
 import Layout from '../../components/accessaithon2027/Layout.astro';
-import { home } from '../../components/accessaithon2027/paths.js';
-import { notices } from '../../components/accessaithon2027/milestones';
+import { milestones, notices } from '../../components/accessaithon2027/milestones';
 
 const headings = [
   ['about', 'Why We Hack'],
-  ['eligibility', 'Who Can Participate?'],
+  ['eligibility', 'How Can I Participate?'],
   ['tracks', 'Project Challenges'],
   ['submission-guide', 'Submission'],
   ['submission', 'Selection Process'],
@@ -13,9 +14,10 @@ const headings = [
   ['ethics', 'Ethics'],
   ['resources', 'Available Resources'],
   ['important-dates', 'Important Dates'],
+  ['contact', 'Contact'],
 ];
 const dateFormat = new Intl.DateTimeFormat('en-GB', {
-  dateStyle: 'long', timeStyle: 'short', timeZone: 'Europe/London',
+  dateStyle: 'long', timeStyle: 'short', hourCycle: 'h23', timeZone: 'Europe/London',
 });
 ---
 <Layout page="Call for Projects">
@@ -26,21 +28,15 @@ const dateFormat = new Intl.DateTimeFormat('en-GB', {
     </nav>
     <article class="call-copy">
       <h2 id="about">Why We Hack</h2>
-      <p>Build an AI prototype that addresses a barrier someone encounters in everyday life. Start with the people who experience that barrier: what are they trying to do, where does it become difficult, and what would make a difference to them?</p>
-      <p>AccessAIthon brings students together to apply AI, human–computer interaction and software engineering skills to accessibility.</p>
+      <p>Build an AI prototype that addresses a barrier someone encounters in everyday life. Start with the people who experience that barrier: what are they trying to do, where does it become difficult, and what would make a difference to them? AccessAIthon brings students together to apply AI, human–computer interaction and software engineering skills to accessibility.</p>
 
-      <h2 id="eligibility">Who Can Participate?</h2>
-      <p>Undergraduate, MSc and PhD students enrolled at the University of Edinburgh can take part. Visit <a href={home + '/registration'}>Registration</a> for team formation and registration details.</p>
+      <h2 id="eligibility">How Can I Participate?</h2>
+      <p id="participation">If you’re an undergraduate, MSc or PhD student at any university worldwide, you can take part in Edinburgh or online. You can work individually or in a team of up to five students.</p>
+      <DeadlineNotice milestone={milestones.teams} title="Team Registration Deadline" />
 
       <h2 id="tracks">Project Challenges</h2>
       <p>Choose a specific group of users and a task they want to accomplish. You can develop one of the ideas below or propose another accessibility challenge.</p>
-      <ul>
-        <li><strong>Vision.</strong> Help someone who is blind or has low vision navigate unfamiliar public signage.</li>
-        <li><strong>Hearing.</strong> Make a spoken hospital or transport announcement available to someone who is deaf or hard of hearing.</li>
-        <li><strong>Communication and speech.</strong> Help a person using a speech-generating device contribute to a fast-moving conversation.</li>
-        <li><strong>Mobility and physical access.</strong> Help a wheelchair user identify a route around steps, narrow doorways or an inaccessible entrance.</li>
-        <li><strong>Cognition and learning.</strong> Help someone with dyslexia work through dense instructions or a complex form.</li>
-      </ul>
+      <ChallengeCards />
 
       <h2 id="submission-guide">Submission</h2>
       <p>Use the team submission form to provide both of the following:</p>
@@ -48,9 +44,13 @@ const dateFormat = new Intl.DateTimeFormat('en-GB', {
         <li>A link to your prototype.</li>
         <li>A project document using the provided template, or a link to a video presentation or live demo.</li>
       </ol>
+      <DeadlineNotice milestone={milestones.submission} />
 
       <h2 id="submission">Selection Process</h2>
-      <p>Experts from Skyscanner, Google, UserVision and the School of Informatics review the submissions and select the winners. Shortlisted teams give a brief presentation at the closing event.</p>
+      <ol>
+        <li><strong>Assessment &amp; Shortlisting.</strong> Reviewers from industry and academia assess all submissions and select the teams that will present at the closing event.</li>
+        <li><strong>Final Presentations.</strong> Each shortlisted team gives a brief presentation at the closing event. The judges announce the winners and give the teams feedback.</li>
+      </ol>
 
       <h2 id="prizes">Prizes</h2>
       <ul>
@@ -73,11 +73,17 @@ const dateFormat = new Intl.DateTimeFormat('en-GB', {
         <li><a href="https://www.youtube.com/watch?v=y-BmqbzqbB8">Making Sure Your AI Is Inclusive</a></li>
       </ul>
       <h3>AI Tools</h3>
-      <p>For language model integration, explore the <a href="https://elm.edina.ac.uk/discovery?targetUrl=%252Felm%252Felm">ELM API</a> or <a href="https://gemini.google/students/">Gemini for students</a>. Teams may also use other AI tools.</p>
+      <p>For LLM, explore the <a href="https://elm.edina.ac.uk/">ELM API</a> or <a href="https://gemini.google/students/">Gemini for students</a>. Teams may also use other AI tools.</p>
 
       <h2 id="important-dates">Important Dates</h2>
-      <p>The hackathon runs from <time datetime="2027-02-08">8 February</time> to <time datetime="2027-03-08">8 March 2027</time> in Edinburgh.</p>
-      <dl>{notices.map(({label, at}) => <div><dt>{label}</dt><dd>{at ? <time datetime={at}>{dateFormat.format(new Date(at))} (UK time)</time> : 'To be announced'}</dd></div>)}</dl>
+      <p>The hackathon runs from <time datetime="2027-02-08">8 February</time> to <time datetime="2027-03-15">15 March 2027</time> in Edinburgh and online.</p>
+      <dl>{notices.map(({label, at, before}) => <div><dt>{label}</dt><dd>{at ? <>{before && "Before "}<time datetime={at}>{dateFormat.format(new Date(at))}</time> (UK time, 24-hour clock)</> : 'To be announced'}</dd></div>)}</dl>
+      <h2 id="contact">Contact</h2>
+      <p>If you have questions about your project, how to submit it or taking part in the hackathon, please contact:</p>
+      <address>
+        <strong>Aurora Constantin</strong><br />
+        <a href="mailto:aurora.constantin@ed.ac.uk">aurora.constantin@ed.ac.uk</a>
+      </address>
     </article>
   </div>
 </Layout>
@@ -98,6 +104,7 @@ const dateFormat = new Intl.DateTimeFormat('en-GB', {
   .call-copy {font-size:clamp(1.125rem,1rem + .35vw,1.25rem);line-height:1.7}
   .call-copy h2 {font-size:clamp(1.75rem,2.75vw,2.35rem);font-weight:700;line-height:1.2;margin:2rem 0 .7rem;scroll-margin-block:1.5rem}
   .call-copy h2:first-child {margin-top:0}
+  .call-copy address {margin-top:.65rem;font-style:normal}
   .call-copy h3 {font-weight:700;margin:1rem 0 .35rem}
   .call-copy p + p, .call-copy ul, .call-copy ol, .call-copy dl {margin-block:.65rem}
   .call-copy ul,.call-copy ol {padding-inline-start:1.5em}

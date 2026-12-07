@@ -1,7 +1,29 @@
 ---
+import { archivePath, home } from '../../components/accessaithon2027/paths.js';
 import Layout from '../../components/accessaithon2027/Layout.astro';
+import PartnerOverview from '../../components/accessaithon2027/PartnerOverview.astro';
+import UpcomingDates from '../../components/accessaithon2027/UpcomingDates.astro';
 import Hero from '../../components/accessaithon2027/Hero.astro';
 ---
 <Layout page="Home">
   <Hero />
+  <section class="welcome" aria-labelledby="welcome-title">
+    <h2 id="welcome-title">Welcome</h2>
+    <p>AccessAIthon is a hackathon hosted by the University of Edinburgh where students build AI prototypes inspired by the everyday experiences of people with disabilities. Following <a class="archive-link" href={archivePath}>the first AccessAIthon in 2026</a>, the second edition in 2027 welcomes students from universities worldwide, with support from Skyscanner, Google and other partners. Whether you’re interested in accessibility, AI ethics or UX design, or you simply enjoy a creative challenge, you’ll choose a barrier to work on, develop a prototype with your team and share it for review by researchers and industry professionals.</p>
+    <p><a class="join-link" href={home + '/call-for-projects'}>Read our Call for Projects to join</a></p>
+  </section>
+  <UpcomingDates />
+  <PartnerOverview />
 </Layout>
+
+<style>
+  .welcome {
+    padding: clamp(2rem, 4vw, 4rem) var(--board-right-edge) 1.5rem var(--title-left-edge);
+    font-size: clamp(1.05rem, 1.5vw, 1.2rem);
+    line-height: 1.55;
+  }
+  .welcome > p:last-child { text-align: center; }
+  h2 { font-size: clamp(1.5rem, 2.5vw, 2rem); font-weight: 700; }
+  h2 + p { margin: .75rem 0 1.25rem; text-align: justify; hyphens: auto; }
+  .archive-link { color: #593178; text-decoration: underline; text-underline-offset: .18em; }
+</style>

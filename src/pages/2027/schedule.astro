@@ -1,6 +1,96 @@
 ---
+import DeadlineNotice from '../../components/accessaithon2027/DeadlineNotice.astro';
 import Layout from '../../components/accessaithon2027/Layout.astro';
+import { milestones } from '../../components/accessaithon2027/milestones';
+
+const stages = [
+  { title: 'Opening Event', date: 'Monday, 8 February', start: '2027-02-08', venue: 'Informatics Forum, Room G.07', milestone: milestones.opening },
+  { title: 'Team Formation & Registration', date: '8–11 February', start: '2027-02-08', milestone: milestones.teams },
+  { title: 'Design & Development', date: '8 February – 1 March', start: '2027-02-08', milestone: milestones.submission },
+  { title: 'Assessment & Shortlisting', date: '1–11 March', start: '2027-03-01', milestone: milestones.shortlist },
+  { title: 'Closing Event', date: 'Monday, 15 March', start: '2027-03-15', venue: 'Informatics Forum, Room G.07', milestone: milestones.closing },
+];
 ---
 <Layout page="Schedule">
-  <p class="page-notice">Information will be provided shortly.</p>
+  <article class="programme" aria-label="Hackathon programme">
+    <header class="programme-heading">
+      <p>8 February – 15 March 2027</p>
+      <p class="timezone-note">All times are shown in UK time using the 24-hour clock.</p>
+    </header>
+    <ol class="stages">
+      {stages.map(({ title, date, start, venue, milestone }, index) => (
+        <li class="stage">
+          <div class="stage-date">
+            <span class="stage-number">Stage {index + 1}</span>
+            <p>{venue ? <time datetime={start}>{date}</time> : date}</p>
+            {venue && <>
+              <p class="session">11:00–13:00 (UK time, 24-hour clock)</p>
+              <p class="session">{venue}</p>
+              <button type="button" class="teams-link" disabled>MS Teams · Link coming soon</button>
+            </>}
+          </div>
+          <div class="stage-content">
+            <h2>{title}</h2>
+            {milestone === milestones.opening && <ol class="agenda-list">
+                <li class="agenda-card">
+                  <h3>Welcome &amp; Overview <span>10 min</span></h3>
+              <p>Helen Hastie, Head of the School of Informatics, welcomes participants. Aurora Constantin introduces the hackathon.</p>
+                </li>
+                <li class="agenda-card">
+                  <h3>Industry &amp; Research Presentations <span>50 min</span></h3>
+              <p>Talks on AI and accessibility. Possible speakers include:</p>
+              <ul>
+                <li>Heather Hepburn, Head of Accessibility at Skyscanner</li>
+                <li>Christopher Patnoe, Lead for EMEA Accessibility and Disability Innovation at Google</li>
+                <li>An AccessAIthon 2026 finalist</li>
+              </ul>
+                </li>
+                <li class="agenda-card">
+                  <h3>Accessibility in Everyday Life <span>60 min</span></h3>
+              <p>People share their own experiences of accessibility challenges in daily life.</p>
+                </li>
+                <li class="agenda-card">
+                  <h3>Lunch Break &amp; Networking</h3>
+                </li>
+              </ol>}
+            {milestone === milestones.teams && <p class="phase-card">Students form teams and register to take part.</p>}
+            {milestone === milestones.submission && <p class="phase-card">Teams design and build a prototype application that addresses an accessibility challenge.</p>}
+            {milestone === milestones.shortlist && <p class="phase-card">A panel of academics and industry representatives evaluates the projects and selects the teams that will present at the closing event.</p>}
+            {milestone === milestones.closing && <ol class="agenda-list">
+                <li class="agenda-card">
+                  <h3>Final Presentations</h3>
+              <p>Each shortlisted team presents its project. The judges announce the winners and give feedback.</p>
+                </li>
+                <li class="agenda-card">
+                  <h3>Lunch &amp; Networking</h3>
+              <p>Meet mentors, industry leaders and accessibility advocates.</p>
+                </li>
+              </ol>}
+            <DeadlineNotice milestone={milestone} />
+          </div>
+        </li>
+      ))}
+    </ol>
+  </article>
 </Layout>
+
+<style>
+  .programme {width:min(90%,72rem);margin-inline:auto;padding-block:clamp(2rem,5vw,4rem);color:var(--ink)}
+  .programme-heading {display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:.5rem 2rem;padding-bottom:1.25rem}
+  .programme-heading p:first-child {font-size:clamp(1.4rem,3vw,2.1rem);font-weight:700}
+  .timezone-note {font-size:1.125rem;font-weight:700;color:#452062;background:#eadcf7;border-inline-start:.25rem solid #67328b;padding:.45rem .85rem}
+  .stage {display:grid;grid-template-columns:minmax(12rem,1fr) minmax(0,2.7fr);gap:clamp(1.5rem,5vw,5rem);padding-block:clamp(1.75rem,4vw,3rem);border-top:1px solid #cbbbd5}
+  .stage-number {display:block;color:#653184;font-size:.95rem;font-weight:700;margin-bottom:.45rem}
+  .stage-date p {font-size:1.25rem;font-weight:700}
+  .stage-date .session {font-size:1rem;font-weight:400;margin-top:.35rem}
+  .teams-link {display:inline-block;margin-top:.75rem;padding:.45rem .75rem;border:1px dashed #937fa2;border-radius:.45rem;background:#f4edf8;color:#574463;font-size:.95rem;text-align:start;cursor:not-allowed}
+  .stage-content {font-size:1.125rem;line-height:1.6}
+  h2 {font-size:clamp(1.6rem,3vw,2.25rem);font-weight:700;line-height:1.2;margin-bottom:.85rem}
+  .agenda-list {display:grid;gap:.7rem;list-style:none}
+  .agenda-card, .phase-card {background:white;border:1px solid #ded3e6;border-radius:.85rem;padding:clamp(.95rem,2vw,1.35rem)}
+  .agenda-card h3 {display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:.3rem 1rem;font-weight:700;line-height:1.35}
+  .agenda-card h3 + p {margin-top:.35rem}
+  h3 span {font-weight:700;font-size:.9rem;white-space:nowrap;color:#593171;background:#f2eafa;border-radius:.4rem;padding:.12rem .5rem;font-variant-numeric:tabular-nums}
+  .stage-content ul {list-style:disc;padding-left:1.4rem;margin-top:.4rem}
+  @media(max-width:46rem) {.stage {grid-template-columns:1fr;gap:1rem}}
+</style>

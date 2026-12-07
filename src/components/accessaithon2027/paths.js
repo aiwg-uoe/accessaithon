@@ -6,7 +6,6 @@ export const links = [
   ['Home', home],
   ['Call for Projects', home + '/call-for-projects'],
   ['Schedule', home + '/schedule'],
-  ['Registration', home + '/registration'],
   ['Organisation', home + '/organisation'],
   ['Contact', home + '/contact'],
 ];

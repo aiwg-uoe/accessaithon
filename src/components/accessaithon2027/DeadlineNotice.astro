@@ -1,0 +1,33 @@
+---
+interface Props {
+  milestone: { label: string; at: string; before?: boolean; action?: string; href?: string };
+  title?: string;
+}
+const { milestone, title = milestone.label } = Astro.props;
+const format = new Intl.DateTimeFormat('en-GB', {
+  dateStyle: 'long', timeStyle: 'short', hourCycle: 'h23', timeZone: 'Europe/London',
+});
+---
+<div class="deadline-notice">
+  <div class="details">
+    <strong>{title}</strong>
+    <span>{milestone.before && 'Before '}<time datetime={milestone.at}>{format.format(new Date(milestone.at))}</time> (UK time, 24-hour clock)</span>
+  </div>
+  {milestone.action && (milestone.href
+    ? <a class="join-link" href={milestone.href}>{milestone.action}</a>
+    : <button class="join-link" type="button" disabled>{milestone.action}</button>)}
+</div>
+<style>
+  .deadline-notice {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem 1rem;
+    margin-top: 1.2rem;
+    padding: 1rem;
+    border-inline-start: .25rem solid #67328b;
+    background: #f0e6f6;
+  }
+  .details { display: grid; gap: .15rem; }
+</style>

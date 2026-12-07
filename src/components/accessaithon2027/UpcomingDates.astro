@@ -1,0 +1,74 @@
+---
+import { ArrowRight } from '@lucide/astro';
+import { milestones } from './milestones';
+import { home } from './paths.js';
+const upcoming: { label: string; at: string; action: string; href?: string }[] = [milestones.opening, milestones.teams, milestones.submission, milestones.closing];
+const format = new Intl.DateTimeFormat('en-GB', {
+  dateStyle: 'long', timeStyle: 'short', hourCycle: 'h23', timeZone: 'Europe/London',
+});
+---
+<section class="upcoming" aria-labelledby="key-dates">
+  <header>
+    <h2 id="key-dates">Upcoming Important Dates</h2>
+    <a class="section-link" href={home + '/schedule'}>
+      View Full Schedule <ArrowRight size={17} aria-hidden="true" />
+    </a>
+  </header>
+  <div class="deadline-list">
+    {upcoming.map(({label, at, action, href}) => (
+      <article class="deadline-band" data-upcoming={at}>
+        <h3>{label}</h3>
+        <p><time datetime={at}>{format.format(new Date(at))}</time> (UK time, 24-hour clock)</p>
+        <div class="countdown" role="timer" aria-label={label + ' countdown'} hidden>
+          {['Days','Hours','Minutes','Seconds'].map(unit => <span><b></b><small>{unit}</small></span>)}
+        </div>
+        <div class="deadline-action">
+          {href ? <a class="join-link" href={href}>{action}</a> : <button class="join-link" type="button" disabled>{action}</button>}
+        </div>
+      </article>
+    ))}
+    <p data-ended hidden>All four deadlines have passed.</p>
+  </div>
+</section>
+<style>
+  .upcoming {padding:clamp(1.5rem,3vw,3rem) var(--board-right-edge) 1rem var(--title-left-edge)}
+  header {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem 2rem}
+  h2 {font-size:clamp(1.4rem,2.2vw,1.85rem);font-weight:700}
+  .deadline-list {margin-top:.8rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:1rem}
+  .deadline-band {background:#efe5f6;border-inline-start:.3rem solid #67328b;padding:clamp(1rem,2vw,2rem)}
+  h3 {font-size:clamp(1.25rem,2vw,1.65rem);font-weight:700}
+  .deadline-action { margin-top: 1rem; }
+  .countdown:not([hidden]) {margin-top:1rem;display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem}
+  .countdown span {display:grid;text-align:center;padding:.4rem clamp(.35rem,1vw,1rem);background:white;border-radius:.4rem}
+  b {font-size:clamp(1.4rem,3vw,2.4rem);line-height:1.15;font-variant-numeric:tabular-nums}
+  small {font-size:.875rem}
+</style>
+<script>
+  const entries = Array.from(document.querySelectorAll<HTMLElement>('[data-upcoming]'), node => ({
+    node, at: Date.parse(node.dataset.upcoming!),
+    timer: node.querySelector<HTMLElement>('.countdown')!,
+    digits: node.querySelectorAll('b'),
+  })).sort((a, b) => a.at - b.at);
+  const ended = document.querySelector<HTMLElement>('[data-ended]')!;
+
+  function update() {
+    const now = Date.now();
+    const next = entries.filter(entry => entry.at > now).slice(0, 2);
+    for (const entry of entries) entry.node.hidden = !next.includes(entry);
+    ended.hidden = next.length > 0;
+    if (!next.length) return;
+
+    for (const {at, timer, digits} of next) {
+      const remaining = Math.ceil((at - now) / 1000);
+      const values = [Math.floor(remaining / 86400), Math.floor(remaining / 3600) % 24,
+        Math.floor(remaining / 60) % 60, remaining % 60];
+      digits.forEach((digit, i) => {
+        const text = String(values[i]).padStart(2, '0');
+        if (digit.textContent !== text) digit.textContent = text;
+      });
+      timer.hidden = false;
+    }
+    window.setTimeout(update, 1000);
+  }
+  update();
+</script>

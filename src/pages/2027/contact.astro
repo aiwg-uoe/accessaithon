@@ -1,6 +1,29 @@
 ---
+import { Mail } from '@lucide/astro';
 import Layout from '../../components/accessaithon2027/Layout.astro';
+
+const email = 'aurora.constantin@ed.ac.uk';
 ---
 <Layout page="Contact">
-  <p class="page-notice">Information will be provided shortly.</p>
+  <div class="contact-content">
+    <p class="contact-note">For general enquiries or access requests, please get in touch by email.</p>
+    <address class="organiser">
+      <p class="role">Event Organiser</p>
+      <h2>Aurora Constantin</h2>
+      <a href={`mailto:${email}`}><Mail size={20} aria-hidden="true" />{email}</a>
+    </address>
+  </div>
 </Layout>
+
+<style>
+  .contact-content {
+    margin: clamp(2rem, 5vw, 4rem) var(--title-left-edge);
+    color: var(--ink);
+  }
+  .contact-note { font-size: 1.125rem; line-height: 1.6}
+  .role {color: #67328b; font-weight: 700}
+  h2 { font-size: clamp(1.8rem, 3.5vw, 2.6rem); font-weight: 700; line-height: 1.2}
+  .organiser {display: grid; justify-items: start; gap: .45rem; margin-top: 1.5rem; font-style: normal}
+  a {display: inline-flex; align-items: center; gap: .6rem; min-height: 44px; padding: .5rem .85rem; border-radius: .45rem; background: #eadcf7; color: #452062; font-weight: 700; text-decoration: underline; text-underline-offset: .2em; overflow-wrap: anywhere}
+  a:hover {background: #e0c9ee}
+</style>
