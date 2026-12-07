@@ -1,13 +1,9 @@
 ---
-import { archivePath, assetsPath, home, links } from './paths.js';
+import { assetsPath, home, links } from './paths.js';
 ---
 <nav class="edition-nav" aria-label="Main navigation">
   <a class="edition-wordmark" href={home}><img src={assetsPath + "Accessibility.svg"} alt="" width="32" height="32" />AccessAIthon</a>
   <div class="edition-links">{links.map(([name, href]) => <a href={href} aria-current={Astro.props.current === name ? "page" : undefined}>{name}</a>)}</div>
-  <details class="archive-menu">
-    <summary>Archive</summary>
-    <div><a href={archivePath}>2026</a></div>
-  </details>
   <button id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">☰</button>
   <div id="mobile-menu" hidden>{links.map(([name, href]) => <a href={href} aria-current={Astro.props.current === name ? "page" : undefined}>{name}</a>)}</div>
 </nav>
